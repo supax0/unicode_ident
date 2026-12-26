@@ -1,0 +1,12 @@
+[package]
+name = "unicode_ident"
+version = "0.1.2"
+description = "The characters of identifiers in programming languages (UAX #31)"
+license = "MIT AND Unicode-3.0"
+repository = "https://github.com/supax0/unicode_ident"
+
+[package.names]
+ar = "معرفات_يونيكود"
+
+[lib]
+path = "src/unicode_ident.sn"

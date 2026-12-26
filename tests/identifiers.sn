@@ -1,0 +1,32 @@
+import std.panicking;
+import unicode_ident;
+
+@@test
+def letters_begin_a_name(): unit {
+    // A, z, alif, a Greek and a Chinese letter.
+    let chars: vector u32 = [0x41, 0x7A, 0x627, 0x3B1, 0x4E00];
+    for one in &chars {
+        assert(is_xid_start(*one));
+        assert(is_xid_continue(*one));
+    }
+}
+
+@@test
+def marks_and_numbers_follow(): unit {
+    // 0, the underscore, fatha and an Arabic-Indic number.
+    let chars: vector u32 = [0x30, 0x5F, 0x64E, 0x661];
+    for one in &chars {
+        assert(!is_xid_start(*one));
+        assert(is_xid_continue(*one));
+    }
+}
+
+@@test
+def other_characters_do_neither(): unit {
+    // A space, a hyphen, an Arabic comma and an emoji.
+    let chars: vector u32 = [0x20, 0x2D, 0x60C, 0x1F600];
+    for one in &chars {
+        assert(!is_xid_start(*one));
+        assert(!is_xid_continue(*one));
+    }
+}
